@@ -32,7 +32,21 @@ btnAdicionar.addEventListener("click", () => {
   AddTarefa.innerText = NomeTarefa;
   AddTarefa.className = "list-group-item text-center";
 
+  let AddCheckbox = document.createElement("input");
+  AddCheckbox.type = "checkbox";
+  AddCheckbox.className = "form-check-label";
+
+  AddCheckbox.addEventListener("change", () => {
+    if(AddCheckbox.checked){
+        AddTarefa.className ="list-group-item text-center text-decoration-line-through";
+    }
+    else {
+        AddTarefa.className ="list-group-item text-center";
+    }
+  });
+
   AddTarefa.appendChild(btnRemover);
+  AddTarefa.appendChild(AddCheckbox);
   listaTarefas.appendChild(AddTarefa);
 
   inputTarefa.value = "";
