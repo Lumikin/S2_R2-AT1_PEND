@@ -18,7 +18,7 @@ btnAdicionar.addEventListener("click", () => {
   let btnRemover = document.createElement("button");
 
   btnRemover.innerText = "Remover";
-  btnRemover.className = "btn btn-danger btn-sm ms-2";
+  btnRemover.className = "btn btn-danger btn-sm ms-2 ";
 
   btnRemover.addEventListener("click", () => {
     let removerItem = btnRemover.parentElement;
@@ -30,18 +30,18 @@ btnAdicionar.addEventListener("click", () => {
   let AddTarefa = document.createElement("li");
 
   AddTarefa.innerText = NomeTarefa;
-  AddTarefa.className = "list-group-item text-center";
+  AddTarefa.className = "list-group-item d-flex justify-content-between align-items-center ";
 
   let AddCheckbox = document.createElement("input");
   AddCheckbox.type = "checkbox";
-  AddCheckbox.className = "form-check-label";
+  AddCheckbox.className = "form-check-input ms-2";
 
   AddCheckbox.addEventListener("change", () => {
     if(AddCheckbox.checked){
-        AddTarefa.className ="list-group-item text-center text-decoration-line-through";
+        AddTarefa.className ="list-group-item d-flex justify-content-between align-items-center text-decoration-line-through ";
     }
     else {
-        AddTarefa.className ="list-group-item text-center";
+        AddTarefa.className ="list-group-item d-flex justify-content-between align-items-center";
     }
   });
 
