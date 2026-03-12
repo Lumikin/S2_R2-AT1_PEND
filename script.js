@@ -12,12 +12,28 @@ btnAdicionar.addEventListener("click", () => {
     mensagem.className = "text-center fw-bold text-danger ";
     return;
   }
-
   mensagem.innerText = `A tarefa ${NomeTarefa} foi adicionada`;
   mensagem.className = `text-center fw-bold text-success`;
+
+  let btnRemover = document.createElement("button");
+
+  btnRemover.innerText = "Remover";
+  btnRemover.className = "btn btn-danger btn-sm ms-2";
+
+  btnRemover.addEventListener("click", () => {
+    let removerItem = btnRemover.parentElement;
+    removerItem.remove();
+    mensagem.innerText = `A tarefa ${NomeTarefa} foi removida`;
+    mensagem.className = "text-danger text-center fw-bold";
+  });
+
   let AddTarefa = document.createElement("li");
+
   AddTarefa.innerText = NomeTarefa;
+  AddTarefa.className = "list-group-item text-center";
+
+  AddTarefa.appendChild(btnRemover);
   listaTarefas.appendChild(AddTarefa);
-  
+
   inputTarefa.value = "";
 });
