@@ -1,19 +1,23 @@
 // --- Declaração das variaveis --- //
-let Lista = document.querySelector("#Itens");
-let input = document.querySelector("#input");
-let btn = document.querySelector("#btn");
+let listaTarefas = document.querySelector("#listaTarefas");
+let inputTarefa = document.querySelector("#inputTarefa");
+let btnAdicionar = document.querySelector("#btnAdicionar");
 let mensagem = document.querySelector("#mensagem");
 
 // ---  --- //
-btn.addEventListener("click", () => {
-  let ItenName = input.value.trim();
-  if (ItenName === "") {
-    mensagem.innerText = "Adicione itens";
-    mensagem.className = " text-center text-danger fw-bold";
-    return
+btnAdicionar.addEventListener("click", () => {
+  let NomeTarefa = inputTarefa.value;
+  if (NomeTarefa.trim() === "") {
+    mensagem.innerText = `Tarefa vazia!`;
+    mensagem.className = "text-center fw-bold text-danger ";
+    return;
   }
-   mensagem.innerText = "";
-  let AddItem = document.createElement("li");
-  AddItem.innerText = `${ItenName}`;
-  Lista.appendChild(AddItem);
+
+  mensagem.innerText = `A tarefa ${NomeTarefa} foi adicionada`;
+  mensagem.className = `text-center fw-bold text-success`;
+  let AddTarefa = document.createElement("li");
+  AddTarefa.innerText = NomeTarefa;
+  listaTarefas.appendChild(AddTarefa);
+  
+  inputTarefa.value = "";
 });
